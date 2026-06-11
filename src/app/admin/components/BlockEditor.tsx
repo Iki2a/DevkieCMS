@@ -314,6 +314,45 @@ function ImageUploadField({ label, value, onChange }: { label: string, value: st
           />
         </label>
       )}
+
+      {!value && (
+        <div className="pt-3">
+          <div className="relative mb-3">
+            <div className="absolute inset-0 flex items-center" aria-hidden="true">
+              <div className="w-full border-t border-slate-700/50"></div>
+            </div>
+            <div className="relative flex justify-center">
+              <span className="bg-[#0f172a] px-2 text-xs text-slate-500 uppercase tracking-wider font-semibold">Or paste url</span>
+            </div>
+          </div>
+          <div className="flex gap-2">
+            <input 
+              id="image-url-input"
+              type="text" 
+              placeholder="https://..."
+              className="flex-1 px-4 py-2 bg-slate-800/50 border border-slate-700/50 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all text-sm"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  const val = e.currentTarget.value;
+                  if (val) onChange(val);
+                }
+              }}
+            />
+            <button 
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                const el = e.currentTarget.previousElementSibling as HTMLInputElement;
+                if (el && el.value) onChange(el.value);
+              }}
+              className="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white text-sm font-medium rounded-lg transition-colors"
+            >
+              Add
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
