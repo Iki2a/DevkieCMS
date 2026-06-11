@@ -5,9 +5,12 @@ interface HeroProps {
     greeting?: string;
     name?: string;
     role?: string;
+    roleTextColor?: string;
     description?: string;
     primaryButtonText?: string;
+    primaryButtonLink?: string;
     secondaryButtonText?: string;
+    secondaryButtonLink?: string;
   };
 }
 

@@ -3,7 +3,7 @@
 interface ProjectsProps {
   content: {
     title?: string;
-    projects?: { title: string; description: string; tags: string[] }[];
+    projects?: { title: string; description: string; tags: string[]; link?: string }[];
   };
   index?: number;
 }
