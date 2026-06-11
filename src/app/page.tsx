@@ -1,3 +1,4 @@
+import { Metadata } from "next";
 import { DEFAULT_BLOCKS } from "@/lib/defaultLayout";
 import { HeroBlock } from "@/components/blocks/HeroBlock";
 import { AboutBlock } from "@/components/blocks/AboutBlock";
@@ -11,6 +12,32 @@ import { doc, getDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase/client";
 
 export const revalidate = 0; // Force dynamic fetching so it updates immediately when published
+
+export async function generateMetadata(): Promise<Metadata> {
+  let title = "DevkieCMS Portfolio";
+  let description = "A custom CMS portfolio built with Next.js and Firebase";
+  let faviconUrl = "";
+
+  try {
+    const snapshot = await getDoc(doc(db, "layouts", "main"));
+    if (snapshot.exists()) {
+      const data = snapshot.data();
+      if (data?.seoSettings) {
+        title = data.seoSettings.title || title;
+        description = data.seoSettings.description || description;
+        faviconUrl = data.seoSettings.faviconUrl || faviconUrl;
+      }
+    }
+  } catch (error) {
+    console.error("Failed to fetch seoSettings:", error);
+  }
+
+  return {
+    title,
+    description,
+    icons: faviconUrl ? { icon: faviconUrl, shortcut: faviconUrl, apple: faviconUrl } : undefined,
+  };
+}
 
 export default async function PublicPortfolio() {
   let blocks = DEFAULT_BLOCKS;

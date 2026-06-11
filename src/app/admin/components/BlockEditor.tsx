@@ -240,7 +240,7 @@ function SelectField({ label, value, onChange, options }: { label: string, value
   );
 }
 
-function ImageUploadField({ label, value, onChange }: { label: string, value: string, onChange: (v: string) => void }) {
+export function ImageUploadField({ label, value, onChange }: { label: string, value: string, onChange: (v: string) => void }) {
   const [isUploading, setIsUploading] = useState(false);
   const [progress, setProgress] = useState(0);
 

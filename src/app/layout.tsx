@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: "DevKie CMS Portfolio",
-  description: "A custom CMS portfolio built with Next.js and Firebase",
-};
+// SEO metadata is now dynamically generated in page.tsx
 
 export default function RootLayout({
   children,

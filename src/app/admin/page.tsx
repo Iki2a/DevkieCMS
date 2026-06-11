@@ -20,7 +20,7 @@ import {
   verticalListSortingStrategy
 } from "@dnd-kit/sortable";
 import { SortableItem } from "./components/SortableItem";
-import { BlockEditor } from "./components/BlockEditor";
+import { BlockEditor, ImageUploadField } from "./components/BlockEditor";
 import { DEFAULT_BLOCKS } from "@/lib/defaultLayout";
 import { doc, getDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase/client";
@@ -50,6 +50,7 @@ export default function AdminDashboard() {
   const [navbarBlock, setNavbarBlock] = useState<CMSBlock | null>(null);
   const [isLoadingInitial, setIsLoadingInitial] = useState(true);
   const [editingBlockId, setEditingBlockId] = useState<string | null>(null);
+  const [seoSettings, setSeoSettings] = useState({ title: "DevkieCMS Portfolio", description: "A custom CMS portfolio built with Next.js and Firebase", faviconUrl: "" });
   
   type ConfirmAction = {
     message: string;
@@ -68,6 +69,9 @@ export default function AdminDashboard() {
           }
           if (data?.navbarBlock) {
             setNavbarBlock(data.navbarBlock);
+          }
+          if (data?.seoSettings) {
+            setSeoSettings(data.seoSettings);
           }
         }
       } catch (error) {
@@ -135,7 +139,7 @@ export default function AdminDashboard() {
       const { doc, setDoc } = await import("firebase/firestore");
       const { db } = await import("@/lib/firebase/client");
 
-      await setDoc(doc(db, "layouts", "main"), { blocks, navbarBlock });
+      await setDoc(doc(db, "layouts", "main"), { blocks, navbarBlock, seoSettings });
       alert("Layout published successfully!");
     } catch (error) {
       console.error("Error publishing layout:", error);
@@ -435,6 +439,43 @@ export default function AdminDashboard() {
             )}
           </div>
         </section>
+
+        {/* SEO Right Sidebar */}
+        {!editingBlock && (
+          <aside className="w-80 glass-panel border-l border-slate-700/50 flex flex-col z-10 hidden xl:flex overflow-y-auto">
+            <div className="p-6 border-b border-slate-800/50 bg-slate-900/50">
+              <h2 className="text-sm font-bold text-slate-200">SEO Settings</h2>
+              <p className="text-xs text-slate-500 mt-1">Configure your public portfolio metadata.</p>
+            </div>
+            <div className="p-6 space-y-6">
+              <div className="space-y-2">
+                <label className="block text-xs font-semibold tracking-wider text-slate-400 uppercase">Meta Title</label>
+                <input 
+                  type="text" 
+                  value={seoSettings.title}
+                  onChange={(e) => setSeoSettings({ ...seoSettings, title: e.target.value })}
+                  placeholder="DevKie CMS Portfolio"
+                  className="w-full px-4 py-2.5 bg-slate-800/50 border border-slate-700/50 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all text-sm"
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="block text-xs font-semibold tracking-wider text-slate-400 uppercase">Meta Description</label>
+                <textarea 
+                  value={seoSettings.description}
+                  onChange={(e) => setSeoSettings({ ...seoSettings, description: e.target.value })}
+                  placeholder="A custom CMS portfolio built with Next.js and Firebase"
+                  rows={4}
+                  className="w-full px-4 py-2.5 bg-slate-800/50 border border-slate-700/50 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all text-sm resize-none"
+                />
+              </div>
+              <ImageUploadField
+                label="Favicon (Icon)"
+                value={seoSettings.faviconUrl}
+                onChange={(url) => setSeoSettings({ ...seoSettings, faviconUrl: url })}
+              />
+            </div>
+          </aside>
+        )}
 
         {/* Editor Panel Slide-over */}
         {editingBlock && (
